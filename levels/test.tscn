@@ -1,0 +1,159 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/test.gd" id="1"]
+[ext_resource type="PackedScene" path="res://player/player.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://objects/log.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://ui/touch_controls.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://ui/pause.tscn" id="pause"]
+
+[sub_resource type="RectangleShape2D" id="GroundLeft"]
+size = Vector2(360, 36)
+
+[sub_resource type="RectangleShape2D" id="Step"]
+size = Vector2(36, 36)
+
+[sub_resource type="RectangleShape2D" id="Platform"]
+size = Vector2(54, 18)
+
+[sub_resource type="RectangleShape2D" id="GroundRight"]
+size = Vector2(540, 36)
+
+[sub_resource type="RectangleShape2D" id="Wall"]
+size = Vector2(108, 54)
+
+[sub_resource type="RectangleShape2D" id="EdgeLeft"]
+size = Vector2(18, 360)
+
+[sub_resource type="RectangleShape2D" id="EdgeRight"]
+size = Vector2(18, 360)
+
+[node name="Test" type="Node2D"]
+script = ExtResource("1")
+level_size = Vector2i(1008, 180)
+
+[node name="GroundLeft" type="StaticBody2D" parent="."]
+position = Vector2(180, 162)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GroundLeft"]
+shape = SubResource("GroundLeft")
+
+[node name="Placeholder" type="ColorRect" parent="GroundLeft"]
+offset_left = -180.0
+offset_top = -18.0
+offset_right = 180.0
+offset_bottom = 18.0
+mouse_filter = 2
+color = Color(0.27, 0.36, 0.33, 1)
+
+[node name="Step" type="StaticBody2D" parent="."]
+position = Vector2(144, 126)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Step"]
+shape = SubResource("Step")
+
+[node name="Placeholder" type="ColorRect" parent="Step"]
+offset_left = -18.0
+offset_top = -18.0
+offset_right = 18.0
+offset_bottom = 18.0
+mouse_filter = 2
+color = Color(0.27, 0.36, 0.33, 1)
+
+[node name="Platform" type="StaticBody2D" parent="."]
+position = Vector2(225, 81)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform"]
+shape = SubResource("Platform")
+
+[node name="Placeholder" type="ColorRect" parent="Platform"]
+offset_left = -27.0
+offset_top = -9.0
+offset_right = 27.0
+offset_bottom = 9.0
+mouse_filter = 2
+color = Color(0.27, 0.36, 0.33, 1)
+
+[node name="GroundRight" type="StaticBody2D" parent="."]
+position = Vector2(738, 162)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GroundRight"]
+shape = SubResource("GroundRight")
+
+[node name="Placeholder" type="ColorRect" parent="GroundRight"]
+offset_left = -270.0
+offset_top = -18.0
+offset_right = 270.0
+offset_bottom = 18.0
+mouse_filter = 2
+color = Color(0.27, 0.36, 0.33, 1)
+
+[node name="Wall" type="StaticBody2D" parent="."]
+position = Vector2(702, 117)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Wall"]
+shape = SubResource("Wall")
+
+[node name="Placeholder" type="ColorRect" parent="Wall"]
+offset_left = -54.0
+offset_top = -27.0
+offset_right = 54.0
+offset_bottom = 27.0
+mouse_filter = 2
+color = Color(0.27, 0.36, 0.33, 1)
+
+[node name="EdgeLeft" type="StaticBody2D" parent="."]
+position = Vector2(-9, 0)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EdgeLeft"]
+shape = SubResource("EdgeLeft")
+
+[node name="Placeholder" type="ColorRect" parent="EdgeLeft"]
+offset_left = -9.0
+offset_top = -180.0
+offset_right = 9.0
+offset_bottom = 180.0
+mouse_filter = 2
+color = Color(0.27, 0.36, 0.33, 1)
+
+[node name="EdgeRight" type="StaticBody2D" parent="."]
+position = Vector2(1017, 0)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EdgeRight"]
+shape = SubResource("EdgeRight")
+
+[node name="Placeholder" type="ColorRect" parent="EdgeRight"]
+offset_left = -9.0
+offset_top = -180.0
+offset_right = 9.0
+offset_bottom = 180.0
+mouse_filter = 2
+color = Color(0.27, 0.36, 0.33, 1)
+
+[node name="Help" type="Label" parent="."]
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 312.0
+offset_bottom = 34.0
+theme_override_font_sizes/font_size = 8
+text = "Move: arrows or A/D   Jump: Space or Up
+Dash: X or J   Push: C or K   Slam: Down or S (in the air)"
+
+[node name="Log" parent="." instance=ExtResource("3")]
+position = Vector2(540, 135)
+
+[node name="LedgeLog" parent="." instance=ExtResource("3")]
+position = Vector2(720, 81)
+
+[node name="Player" parent="." instance=ExtResource("2")]
+position = Vector2(108, 136)
+
+[node name="TouchControls" parent="." instance=ExtResource("4")]
+
+[node name="Pause" parent="." instance=ExtResource("pause")]

@@ -1,0 +1,110 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/touch_controls.gd" id="1"]
+[ext_resource type="Script" path="res://ui/touch_button.gd" id="2"]
+
+[sub_resource type="ConvexPolygonShape2D" id="left"]
+points = PackedVector2Array(-28, -72, 8, -72, 30, -28, 30, 24, -28, 24)
+
+[sub_resource type="ConvexPolygonShape2D" id="right"]
+points = PackedVector2Array(28, -72, 28, 24, -30, 24, -30, -28, -8, -72)
+
+[sub_resource type="RectangleShape2D" id="up"]
+size = Vector2(116, 44)
+
+[sub_resource type="CircleShape2D" id="act"]
+radius = 22.0
+
+[node name="TouchControls" type="CanvasLayer"]
+layer = 10
+script = ExtResource("1")
+
+[node name="Left" type="TouchScreenButton" parent="."]
+position = Vector2(232, 156)
+shape = SubResource("left")
+shape_centered = false
+shape_visible = false
+passby_press = true
+action = "move_left"
+script = ExtResource("2")
+label = "<"
+radius = 20.0
+
+[node name="Right" type="TouchScreenButton" parent="."]
+position = Vector2(292, 156)
+shape = SubResource("right")
+shape_centered = false
+shape_visible = false
+passby_press = true
+action = "move_right"
+script = ExtResource("2")
+label = ">"
+radius = 20.0
+
+[node name="Up" type="TouchScreenButton" parent="."]
+position = Vector2(262, 106)
+shape = SubResource("up")
+shape_centered = false
+shape_visible = false
+passby_press = true
+action = "jump"
+script = ExtResource("2")
+label = "^"
+radius = 20.0
+
+[node name="Dash" type="TouchScreenButton" parent="."]
+position = Vector2(30, 150)
+shape = SubResource("act")
+shape_centered = false
+shape_visible = false
+passby_press = false
+action = "dash"
+script = ExtResource("2")
+label = "DASH"
+radius = 20.0
+
+[node name="Slam" type="TouchScreenButton" parent="."]
+position = Vector2(78, 156)
+shape = SubResource("act")
+shape_centered = false
+shape_visible = false
+passby_press = false
+action = "slam"
+script = ExtResource("2")
+label = "SLAM"
+radius = 18.0
+
+[node name="Push" type="TouchScreenButton" parent="."]
+position = Vector2(40, 103)
+shape = SubResource("act")
+shape_centered = false
+shape_visible = false
+passby_press = false
+action = "throw"
+script = ExtResource("2")
+label = "PUSH"
+radius = 18.0
+
+[node name="Pause" type="TouchScreenButton" parent="."]
+position = Vector2(300, 18)
+shape = SubResource("act")
+shape_centered = false
+shape_visible = false
+action = "pause"
+script = ExtResource("2")
+label = "||"
+radius = 13.0
+
+[node name="RotateMessage" type="ColorRect" parent="."]
+offset_right = 320.0
+offset_bottom = 180.0
+color = Color(0.09, 0.12, 0.16, 1)
+
+[node name="Label" type="Label" parent="RotateMessage"]
+offset_right = 320.0
+offset_bottom = 180.0
+theme_override_font_sizes/font_size = 24
+text = "Turn your phone
+sideways to play"
+horizontal_alignment = 1
+vertical_alignment = 1
