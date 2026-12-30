@@ -7,6 +7,7 @@ extends Node2D
 @export var hills_color := Color.WHITE
 @export var tree_tiles: TileSet
 @export var raining := false
+@export var snowing := false
 
 
 func _ready() -> void:
@@ -18,5 +19,6 @@ func _ready() -> void:
 		$Clouds/Fill.modulate = hills_color
 	if tree_tiles:
 		$Trees/Tiles.tile_set = tree_tiles
-	$RainLayer.visible = raining
+	$RainLayer.visible = raining or snowing
 	$RainLayer/Rain.emitting = raining
+	$RainLayer/Snow.emitting = snowing
