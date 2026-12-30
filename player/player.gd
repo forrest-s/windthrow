@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-const SPENT_COLOR := Color(0.6, 0.7, 0.8)
+const SPENT_COLOR := Color(0.74, 0.8, 0.92)
 
 # Hits register a frame or two late, often after the player has already landed,
 # so a fall or slam still counts as a stomp for this long afterwards.
@@ -56,16 +56,16 @@ func _process(delta: float) -> void:
 
 
 func update_animation() -> void:
-	sprite.flip_h = facing > 0.0
+	sprite.flip_h = facing < 0.0
 	sprite.modulate = Color.WHITE if has_gust else SPENT_COLOR
 	leaves.emitting = is_dashing() or slamming
 	leaves.direction = Vector2.UP if slamming else Vector2(-facing, 0.0)
 
 	if is_dashing():
 		sprite.play("dash")
-		sprite.scale = Vector2(1.25, 0.8)
+		sprite.scale = Vector2(1.15, 0.9)
 	elif slamming:
-		sprite.play("fall")
+		sprite.play("slam")
 		sprite.scale = Vector2(0.8, 1.25)
 	elif not is_on_floor():
 		sprite.play("jump" if velocity.y < 0.0 else "fall")
