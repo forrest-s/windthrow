@@ -2,7 +2,7 @@
 extends Area2D
 
 const HEIGHT := 12.0
-const COLOR := Color(0.72, 0.25, 0.38)
+const TEXTURE := preload("res://assets/thorns.png")
 
 @export var width := 18.0:
 	set(value):
@@ -26,11 +26,7 @@ func update_size() -> void:
 
 
 func _draw() -> void:
-	var count := maxi(1, roundi(width / 6.0))
-	var step := width / count
-	for i in count:
-		var x := -width / 2.0 + i * step
-		draw_colored_polygon([Vector2(x, 0), Vector2(x + step / 2.0, -HEIGHT), Vector2(x + step, 0)], COLOR)
+	draw_texture_rect(TEXTURE, Rect2(-width / 2.0, -HEIGHT, width, HEIGHT), true)
 
 
 func _on_body_entered(body: Node2D) -> void:

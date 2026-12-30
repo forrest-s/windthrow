@@ -20,6 +20,14 @@ func use_up() -> void:
 	show()
 
 
+func _process(delta: float) -> void:
+	rotation += 5.0 * delta
+
+
 func _draw() -> void:
-	for radius: float in [11.0, 7.0, 3.0]:
-		draw_arc(Vector2.ZERO, radius, 0.0, TAU * 0.8, 16, Color(0.75, 0.95, 1.0), 1.5)
+	for pass_width: float in [4.0, 2.0]:
+		var color := Color("434b63") if pass_width > 2.0 else Color("e2f7f5")
+		for i in 3:
+			var start := i * TAU / 3.0
+			draw_arc(Vector2.ZERO, 11.0, start, start + 1.5, 12, color, pass_width)
+			draw_arc(Vector2.ZERO, 5.0, start + 0.8, start + 2.2, 8, color, pass_width)

@@ -1,32 +1,54 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://objects/goal.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/Tilemap/tilemap_packed.png" id="2_c3dbx"]
 
 [sub_resource type="RectangleShape2D" id="shape"]
 size = Vector2(16, 36)
 
-[node name="Goal" type="Area2D"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_44lh3"]
+atlas = ExtResource("2_c3dbx")
+region = Rect2(198, 108, 18, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t8lag"]
+atlas = ExtResource("2_c3dbx")
+region = Rect2(198, 90, 18, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3ncon"]
+atlas = ExtResource("2_c3dbx")
+region = Rect2(216, 90, 18, 18)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_chmyp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t8lag")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3ncon")
+}],
+"loop": 1,
+"name": &"wave",
+"speed": 4.0
+}]
+
+[node name="Goal" type="Area2D" unique_id=742277228]
 collision_layer = 8
 collision_mask = 2
 script = ExtResource("1")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2043649919]
 position = Vector2(0, -18)
 shape = SubResource("shape")
 
-[node name="Pole" type="ColorRect" parent="."]
-offset_left = -7.0
-offset_top = -36.0
-offset_right = -5.0
-mouse_filter = 2
-color = Color(0.9, 0.88, 0.8, 1)
+[node name="Pole" type="Sprite2D" parent="." unique_id=1575214376]
+position = Vector2(0, -9)
+texture = SubResource("AtlasTexture_44lh3")
 
-[node name="Flag" type="ColorRect" parent="."]
-offset_left = -5.0
-offset_top = -36.0
-offset_right = 9.0
-offset_bottom = -25.0
-mouse_filter = 2
-color = Color(1, 0.8, 0.35, 1)
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=469715100]
+position = Vector2(0, -27)
+sprite_frames = SubResource("SpriteFrames_chmyp")
+animation = &"wave"
+autoplay = "wave"
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

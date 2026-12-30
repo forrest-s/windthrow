@@ -8,6 +8,7 @@ var dir := 1.0
 var stun := 0.0
 
 @onready var ledge: RayCast2D = $Ledge
+@onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 
 
 func push(push_dir: float, force: float) -> void:
@@ -28,10 +29,14 @@ func _physics_process(delta: float) -> void:
 		if is_on_floor() and (is_on_wall() or not ledge.is_colliding()):
 			dir *= -1.0
 			ledge.position.x *= -1.0
-			$Eye.position.x = 2.0 if dir > 0.0 else -5.0
 			ledge.force_raycast_update()
 		velocity.x = dir * speed
 	move_and_slide()
+
+
+func _process(_delta: float) -> void:
+	sprite.flip_h = dir > 0.0
+	sprite.play("shoved" if stun > 0.0 else "walk")
 
 
 func _on_hitbox_body_entered(body: Node2D) -> void:

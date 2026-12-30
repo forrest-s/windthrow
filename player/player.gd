@@ -1,7 +1,6 @@
 extends CharacterBody2D
 
-const READY_COLOR := Color(0.75, 0.95, 1.0)
-const SPENT_COLOR := Color(0.4, 0.45, 0.55)
+const SPENT_COLOR := Color(0.6, 0.7, 0.8)
 
 # Hits register a frame or two late, often after the player has already landed,
 # so a fall or slam still counts as a stomp for this long afterwards.
@@ -45,11 +44,38 @@ var windup_left := 0.0
 var fall_grace := 0.0
 var slam_grace := 0.0
 
-@onready var placeholder: ColorRect = $Placeholder
+var was_on_floor := true
+
+@onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var leaves: CPUParticles2D = $Leaves
 
 
-func _process(_delta: float) -> void:
-	placeholder.color = READY_COLOR if has_gust else SPENT_COLOR
+func _process(delta: float) -> void:
+	sprite.scale = sprite.scale.lerp(Vector2.ONE, 1.0 - exp(-12.0 * delta))
+	update_animation()
+
+
+func update_animation() -> void:
+	sprite.flip_h = facing > 0.0
+	sprite.modulate = Color.WHITE if has_gust else SPENT_COLOR
+	leaves.emitting = is_dashing() or slamming
+	leaves.direction = Vector2.UP if slamming else Vector2(-facing, 0.0)
+
+	if is_dashing():
+		sprite.play("dash")
+		sprite.scale = Vector2(1.25, 0.8)
+	elif slamming:
+		sprite.play("fall")
+		sprite.scale = Vector2(0.8, 1.25)
+	elif not is_on_floor():
+		sprite.play("jump" if velocity.y < 0.0 else "fall")
+		if was_on_floor and velocity.y < 0.0:
+			sprite.scale = Vector2(0.8, 1.2)
+	else:
+		sprite.play("run" if absf(velocity.x) > 5.0 else "idle")
+		if not was_on_floor:
+			sprite.scale = Vector2(1.2, 0.8)
+	was_on_floor = is_on_floor()
 
 
 func _physics_process(delta: float) -> void:

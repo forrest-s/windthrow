@@ -1,31 +1,31 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://ui/end.gd" id="1"]
+[ext_resource type="PackedScene" path="res://levels/background.tscn" id="2_8a05t"]
 
-[node name="End" type="Control"]
+[node name="End" type="Control" unique_id=928806332]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1")
 
-[node name="Background" type="ColorRect" parent="."]
-layout_mode = 0
-offset_right = 320.0
-offset_bottom = 180.0
-mouse_filter = 2
-color = Color(0.09, 0.12, 0.16, 1)
+[node name="Background" parent="." unique_id=1341545823 instance=ExtResource("2_8a05t")]
 
-[node name="Message" type="Label" parent="."]
+[node name="Message" type="Label" parent="." unique_id=1478264454]
 layout_mode = 0
 offset_top = 50.0
 offset_right = 320.0
 offset_bottom = 80.0
 theme_override_font_sizes/font_size = 16
+theme_override_colors/font_outline_color = Color(0.2627451, 0.29411766, 0.3882353, 1)
+theme_override_constants/outline_size = 8
 text = "The storm has passed."
 horizontal_alignment = 1
 
-[node name="PlayAgain" type="Button" parent="."]
+[node name="PlayAgain" type="Button" parent="." unique_id=844381438]
 layout_mode = 0
 offset_left = 110.0
 offset_top = 100.0
